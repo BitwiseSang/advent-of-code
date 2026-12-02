@@ -1,0 +1,19 @@
+{
+  "name": "2026",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
