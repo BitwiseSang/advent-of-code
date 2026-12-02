@@ -8,8 +8,8 @@ const inputFileText = await inputFile.text();
 
 const inputFileArray: number[] = inputFileText
   .split("\n")
-  .map(Number)
-  .slice(0, -1); // Remove the last line since we're splitting by newline characters.
+  .filter(Boolean) // Filter out empty lines
+  .map(Number);
 
 interface Occurence {
   [ID: number]: number;

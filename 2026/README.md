@@ -27,5 +27,3 @@ To run:
 ```bash
 bun run <file>
 ```
-
-
