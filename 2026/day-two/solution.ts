@@ -27,6 +27,12 @@ const inputTextArray = inputText.split("");
  *
  */
 
+// Memoize computed distances between values
+interface ComputedDistance {
+  [char: `${number}:${string}`]: number;
+}
+const computedDistances: ComputedDistance = {};
+
 interface ValueScale {
   [char: string]: number;
 }
@@ -59,10 +65,19 @@ function calculateTotalDistance(inputArray: string[]): number {
   previousValue = 0;
 
   return inputArray.reduce((acc, currentValue) => {
-    const distanceTravelled = calculateDistanceTravelled({
-      currentValue,
-      previousValue,
-    });
+    let distanceTravelled: number;
+
+    if (computedDistances[`${previousValue}:${currentValue}`] !== undefined) {
+      distanceTravelled =
+        computedDistances[`${previousValue}:${currentValue}`]!;
+    } else {
+      distanceTravelled = calculateDistanceTravelled({
+        currentValue,
+        previousValue,
+      });
+
+      computedDistances[`${previousValue}:${currentValue}`] = distanceTravelled;
+    }
 
     previousValue = scale[currentValue]!;
 
@@ -86,10 +101,7 @@ previousValue = 0;
 // If we're starting from 0('r'), the most preferred value is 'r'
 let preferedValue: string = "r";
 
-const rearrangedValues: string[] = [];
-
-const inputTextSet = new Set(inputTextArray);
-
+// Memoize occurences to avoid O(n^2)
 interface Occurence {
   [position: string]: number;
 }
@@ -103,6 +115,10 @@ inputTextArray.forEach((inputText) => {
     occurences[inputText] = 1;
   }
 });
+
+const rearrangedValues: string[] = [];
+
+const inputTextSet = new Set(inputTextArray);
 
 while (inputTextSet.size > 0) {
   let maxDistance: number = 0;
