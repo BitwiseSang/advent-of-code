@@ -1,6 +1,18 @@
 # 2026
 
-[Advent of Code 2026](https://adventofcode.com/2026) 2026 challenge solved using TypeScript.
+[Advent of Code 2026](https://adventofcode.com/2026) 2026 challenge solved using
+TypeScript.
+
+## Why I'm using Bun
+
+I'm using Bun specifically for [file
+operations](https://bun.com/docs/runtime/file-io). This allows me to read the
+input file, format it into a usable format, and solve the challenge using file
+I/O operations. I don't use other packages to cheat.
+
+As a bonus, I also use [`oxfmt`](https://oxc.rs/docs/guide/usage/formatter) and
+[`oxlint`](https://oxc.rs/docs/guide/usage/linter.html) to format and lint my
+code respectively
 
 ## Setup
 
@@ -13,15 +25,7 @@ bun install
 To run:
 
 ```bash
-bun run
+bun run <file>
 ```
 
-To type check:
 
-```bash
-bun check
-```
-
-Run `bun fmt` to format the code.
-
-This project was created using `bun init` in bun v1.4.4. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
