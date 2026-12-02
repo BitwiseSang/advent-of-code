@@ -90,6 +90,20 @@ const rearrangedValues: string[] = [];
 
 const inputTextSet = new Set(inputTextArray);
 
+interface Occurence {
+  [position: string]: number;
+}
+
+const occurences: Occurence = {};
+
+inputTextArray.forEach((inputText) => {
+  if (occurences[inputText]) {
+    occurences[inputText] += 1;
+  } else {
+    occurences[inputText] = 1;
+  }
+});
+
 while (inputTextSet.size > 0) {
   let maxDistance: number = 0;
 
@@ -105,7 +119,7 @@ while (inputTextSet.size > 0) {
     }
   });
 
-  const length = inputTextArray.filter((el) => el === preferedValue).length;
+  const length = occurences[preferedValue]!;
 
   for (let i = 0; i < length; i++) {
     rearrangedValues.push(preferedValue);
