@@ -212,9 +212,9 @@ function getSkewedPositions(root: Position): Positions[] | [] {
       let bottomRight: Position, bottomLeft: Position, topRight: Position;
 
       if (gradient > 0) {
-        topRight = [0, 0];
-        bottomRight = [0, 0];
-        bottomLeft = [0, 0];
+        topRight = [nextRowIndex, nextRowColumnIndex];
+        bottomRight = [topRight[0] + dy, topRight[1] - dx];
+        bottomLeft = [rowIndex + dy, columnIndex - dx];
       } else {
         topRight = [rowIndex + Math.abs(dy), columnIndex + dx];
         bottomLeft = [nextRowIndex, nextRowColumnIndex];
