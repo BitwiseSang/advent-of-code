@@ -108,11 +108,11 @@ interface Occurence {
 
 const occurences: Occurence = {};
 
-inputTextArray.forEach((inputText) => {
-  if (occurences[inputText]) {
-    occurences[inputText] += 1;
+inputTextArray.forEach((text) => {
+  if (occurences[text]) {
+    occurences[text] += 1;
   } else {
-    occurences[inputText] = 1;
+    occurences[text] = 1;
   }
 });
 
