@@ -191,8 +191,8 @@ const treePositionsKeys = new Set(Object.keys(treePositions).map(Number));
 
 let squaresCountPartTwo: number = 0;
 
-function getSkewedPositions(root: Position): Positions[] | [] {
-  const skewedPositions: Positions[] = [];
+function getSkewedSquares(root: Position): Positions[] | [] {
+  const skewedSquares: Positions[] = [];
 
   let [rowIndex, columnIndex]: Position = root;
 
@@ -224,25 +224,25 @@ function getSkewedPositions(root: Position): Positions[] | [] {
       const position: Positions = [root, topRight, bottomLeft, bottomRight];
 
       if (position.every(isValidPosition)) {
-        skewedPositions.push(position);
+        skewedSquares.push(position);
       }
 
       [rowIndex, columnIndex] = [nextRowIndex, nextRowColumnIndex];
     });
   });
 
-  console.log(`Skewed Positions: ${skewedPositions}`);
+  console.log(`Skewed Positions: ${skewedSquares}`);
 
-  return skewedPositions;
+  return skewedSquares;
 }
 
 for (const [rowIndex, columnIndexes] of Object.entries(treePositions)) {
   columnIndexes.forEach((columnIndex: number, idx: number) => {
     const root: Position = [Number(rowIndex), Number(columnIndex)];
 
-    const skewedPositions = getSkewedPositions(root);
+    const skewedSquares: Positions[] = getSkewedSquares(root);
 
-    squaresCountPartTwo += skewedPositions.length;
+    squaresCountPartTwo += skewedSquares.length;
 
     if (idx + 1 === columnIndexes.length) return;
 
