@@ -160,6 +160,7 @@ function findRepeatingPattern({
   return minimumInstructionsCount + paddingInstructionsCount;
 }
 
+// Use stats object here instead of recomputing everything again.
 function hasOnlyOneCharType(barcodeColorsArray: string[]): boolean {
   const cleanedArray = barcodeColorsArray.filter((char) => char !== " ");
 
@@ -179,7 +180,7 @@ export function partOne(barcodes: Barcodes): number {
       const uniqueLegibleColors = new Set<string>(
         barcodeColorsArray.filter((char) => char !== "?"),
       );
-
+      // Pass stat object here
       if (hasOnlyOneCharType(barcodeColorsArray)) {
         instructionsCount += 1;
       } else if (uniqueLegibleColors.size === barcodeColorsArray.length) {
