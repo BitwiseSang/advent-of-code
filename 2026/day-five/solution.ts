@@ -31,52 +31,58 @@ export function performOperation({
 }): number {
   let computedValue: number = value;
 
-  operators.forEach((operator) => {
-    switch (true) {
-      case operator.match(/^\d$/g) !== null:
-        if (computedValue === 0) {
-          computedValue = Number(operator);
-        } else {
-          computedValue = Number(String(computedValue) + operator);
-        }
-        break;
-      case operator.match(/^\*\d+$/g) !== null:
-        const multiplicationValue = operator.replace("*", "");
-        computedValue = computedValue * Number(multiplicationValue);
-        break;
-      case operator.match(/^\/\d+$/g) !== null:
-        const divisionValue = operator.replace("/", "");
-        computedValue = Math.floor(computedValue / Number(divisionValue));
-        break;
-      case operator.match(/^\d+->\d+$/g) !== null:
-        const computedValueString = String(computedValue);
-        const [oldValue, newValue] = operator.split("->");
+  if (memoizedComputations[operators.join()] !== undefined) {
+    computedValue = memoizedComputations[operators.join()]!;
+  } else {
+    operators.forEach((operator) => {
+      switch (true) {
+        case operator.match(/^\d$/g) !== null:
+          if (computedValue === 0) {
+            computedValue = Number(operator);
+          } else {
+            computedValue = Number(String(computedValue) + operator);
+          }
+          break;
+        case operator.match(/^\*\d+$/g) !== null:
+          const multiplicationValue = operator.replace("*", "");
+          computedValue = computedValue * Number(multiplicationValue);
+          break;
+        case operator.match(/^\/\d+$/g) !== null:
+          const divisionValue = operator.replace("/", "");
+          computedValue = Math.floor(computedValue / Number(divisionValue));
+          break;
+        case operator.match(/^\d+->\d+$/g) !== null:
+          const computedValueString = String(computedValue);
+          const [oldValue, newValue] = operator.split("->");
 
-        if (oldValue && newValue) {
-          const newComputedValue: string = computedValueString.replaceAll(
-            oldValue,
-            newValue,
-          );
+          if (oldValue && newValue) {
+            const newComputedValue: string = computedValueString.replaceAll(
+              oldValue,
+              newValue,
+            );
 
-          computedValue = Number(newComputedValue);
-        }
-        break;
-      case operator.match(/^oct$/g) !== null:
-        const octal = computedValue.toString(8);
-        computedValue = Number(octal);
-        break;
-      case operator.match(/^bksp$/g) !== null:
-        const str: string = String(computedValue);
+            computedValue = Number(newComputedValue);
+          }
+          break;
+        case operator.match(/^oct$/g) !== null:
+          const octal = computedValue.toString(8);
+          computedValue = Number(octal);
+          break;
+        case operator.match(/^bksp$/g) !== null:
+          const str: string = String(computedValue);
 
-        if (str.length === 1) {
-          computedValue = 0;
-        } else {
-          computedValue = Number(str.slice(0, -1));
-        }
-        break;
-      default:
-    }
-  });
+          if (str.length === 1) {
+            computedValue = 0;
+          } else {
+            computedValue = Number(str.slice(0, -1));
+          }
+          break;
+        default:
+      }
+    });
+
+    memoizedComputations[operators.join()] = computedValue;
+  }
 
   return computedValue;
 }
