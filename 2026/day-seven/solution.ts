@@ -164,7 +164,10 @@ console.log(`Part One: ${partOne(locationInstructionsArray)}`);
  *  equations using these locations.
  *  Then using high school algebra techniques to solve the missing terms one by
  *  one until we end up with what we need.
-/ *
+ *
+ *  We'll also need to keep track of the terms in a set so that we can then look
+ *  at which of those terms have known values.
+ *
  *  So what I'll do is go through all the locations that have to be inferred,
  *  create equations for each location, and then later, find out which of those
  *  terms is known.
@@ -175,6 +178,8 @@ repeat.
  */
 
 const equations = new Map<string, Set<string>>();
+const terms = new Set<string>();
+const knownTerms = new Set<string>();
 
 function partTwo(): Coordinate {
   betweenLocations.forEach((betweenLocation: LocationDescription) => {
@@ -194,13 +199,15 @@ function partTwo(): Coordinate {
           const b: string = locations[0]!;
           const c: string = locations[1]!;
 
+          // Keep track of terms
+
           const aEquation: string = `(${b} + ${c}) / 2`;
           const bEquation: string = `${c} - 2${a} `;
           const cEquation: string = `2${a} - ${b}`;
 
-          console.log(`${a} = ${aEquation}`);
-          console.log(`${b} = ${bEquation}`);
-          console.log(`${c} = ${cEquation}`);
+          // console.log(`${a} = ${aEquation}`);
+          // console.log(`${b} = ${bEquation}`);
+          // console.log(`${c} = ${cEquation}`);
 
           const equationsPairs: [string, string][] = [
             [a, aEquation],
@@ -210,6 +217,10 @@ function partTwo(): Coordinate {
 
           equationsPairs.forEach((equationPair) => {
             const [key, equation] = equationPair;
+
+            // Keep track of terms
+            terms.add(key);
+
             if (equations.get(key)) {
               const equationsSet = equations.get(key);
               equationsSet?.add(equation);
@@ -230,7 +241,30 @@ function partTwo(): Coordinate {
 
 partTwo();
 
-for (let [key, equation] of equations.entries()) {
-  console.log(`KEY: ${key}`);
-  equation.forEach((eqn) => console.log(eqn));
-}
+// console.log("::TERMS::");
+
+// for (let [term] of terms.values()) {
+//   console.log(term);
+// }
+
+// console.log("::END OF TERMS::");
+
+// for (let [key, equation] of equations.entries()) {
+//   console.log(`KEY: ${key}`);
+//   equation.forEach((eqn) => console.log(eqn));
+// }
+
+console.log(`Of ${terms.size} terms`);
+
+terms.forEach((term) => {
+  if (map.get(term)) {
+    console.log(`${term} is on the map`);
+    console.log(`It has these equations:`);
+    equations.get(term)!.forEach((equation: string) => {
+      console.log(equation);
+    });
+    knownTerms.add(term);
+  }
+});
+
+console.log(`For a total of ${knownTerms.size} terms`);
